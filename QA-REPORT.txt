@@ -1,0 +1,31 @@
+FreeMetadata — final build QA report
+
+Build scope
+- Rebuilt the missing browser application engine and workspace UI from the available static archive.
+- Removed old donation and previous-owner contact components.
+- Added the project contact email and phone supplied by the user.
+- Added Gemini, OpenRouter, Mistral, Groq, OpenAI, Claude and Grok provider settings.
+- Added provider model-list verification before saving a key to local browser storage.
+- Added stock metadata generation, image-to-prompt mode, editable result fields, marketplace CSV export and ZIP bundle export.
+
+Automated checks performed
+- JavaScript syntax check: passed.
+- HTML structure and duplicate-ID check: passed.
+- Local asset reference check: passed.
+- Provider-key success/failure flow tested with simulated provider responses for all seven providers: passed.
+- Failed-key test confirmed the failed replacement key is not stored; an existing valid key remains unchanged.
+- Metadata generation adapters tested with simulated responses for all seven providers: passed.
+- Prompt generation tested with a simulated response: passed.
+- Adobe Stock CSV export checked for Filename, Title, Keywords, Category and Releases columns: passed.
+- Shutterstock CSV export checked for Filename, Description, Keywords, Categories, Illustration, Mature Content and Editorial columns: passed.
+- Export-all ZIP checked; it contains General, Adobe Stock and Shutterstock CSV files: passed.
+- SVG visual rasterization and video-frame extraction tests: passed.
+- Mobile viewport horizontal-overflow check: passed.
+- Scan for old owner contact/donation strings in project text: passed.
+
+Important limits
+- Provider API tests in this QA run used mocked responses, not real customer API keys. Live use requires the visitor's own valid provider key and provider-side browser CORS support.
+- API keys are stored in localStorage in the visitor's browser after a successful models-endpoint test. localStorage is not encrypted; avoid shared devices.
+- Video visual analysis samples one frame, not the entire clip or audio.
+- PDF, EPS and AI files enter the queue, but this browser-only build does not render those formats for visual AI analysis. Add a JPG/PNG preview for visual analysis.
+- GitHub Pages can host this static build. No PHP backend is included or required for the current direct-to-provider design.

@@ -1,0 +1,25 @@
+{
+  "name": "FreeMetadata — AI Stock Metadata Workspace",
+  "short_name": "FreeMetadata",
+  "description": "Browser-based stock metadata and image prompt workspace using your own AI provider key.",
+  "start_url": "../index.html",
+  "scope": "../",
+  "display": "standalone",
+  "background_color": "#0b1220",
+  "theme_color": "#0b1220",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "../images/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../images/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
